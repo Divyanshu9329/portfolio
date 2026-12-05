@@ -1,0 +1,160 @@
+.section {
+  scroll-margin-block-start: 0.5rem;
+  padding-block-end: clamp(4rem, 8vw, 7rem);
+  --engineering-rule: light-dark(color-mix(in srgb, var(--accent) 25%, var(--border)), var(--border));
+}
+
+.intro {
+  border-block: 1px solid var(--engineering-rule);
+  padding-block: 1rem clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.label, .number {
+  font: 0.8125rem/1.5 var(--type-metadata);
+}
+
+.label, .number { color: var(--accent); }
+.label { letter-spacing: 0.07em; text-transform: uppercase; }
+
+.intro h2 {
+  margin-block-start: 0.75rem;
+  font-size: clamp(2.75rem, 8.5vw, 8.5rem);
+  line-height: 0.92;
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+}
+
+.intro h2 span, .aboutIntro h2 span, .biography a { color: var(--accent); }
+
+.principles { margin-inline: auto; }
+
+.principles li { border-block-end: 1px solid var(--engineering-rule); }
+
+.principles summary {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) 1.25rem;
+  align-items: baseline;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  padding-block: clamp(1rem, 2.5vw, 1.75rem);
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(1.25rem, 3.2vw, 3rem);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.principles summary::-webkit-details-marker { display: none; }
+.principles summary::after { content: "+"; color: var(--accent); font-size: 1.25rem; }
+.principles details[open] summary::after { content: "−"; }
+.principles details[open] summary { color: var(--accent); }
+
+.principles details p {
+  max-inline-size: 55ch;
+  margin-inline-start: calc(1.5rem + clamp(0.75rem, 2vw, 1.5rem));
+  padding-block-end: 1.25rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.aboutIntro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  border-block-start: 1px solid var(--engineering-rule);
+  padding-block: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.aboutIntro h2 {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 850;
+  line-height: 0.9;
+  letter-spacing: -0.075em;
+}
+
+.aboutIntro a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  color: var(--accent);
+}
+
+.aboutIntro a:hover, .biography a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+.aboutProfile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.profileStatement {
+  display: grid;
+  align-items: end;
+  gap: clamp(1rem, 2vw, 2rem);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  color: #f5f3ed;
+  background: #284637;
+}
+
+.profileName, .biography dt { font: 0.8125rem/1.5 var(--type-metadata); }
+.profileCopy { display: grid; gap: clamp(1rem, 4vw, 3rem); align-self: center; }
+
+.lede {
+  max-inline-size: 16ch;
+  font: clamp(2rem, 5vw, 4.5rem)/1.03 var(--type-editorial);
+}
+
+.lede em { color: #d9eacb; }
+
+.biography { line-height: 1.6; }
+.biography > div { padding-block: 0.875rem; border-block-start: 1px solid var(--engineering-rule); }
+.biography dt { margin-block-end: 0.25rem; color: var(--accent); }
+.biography dd { max-inline-size: 46ch; }
+.biography a { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.toolkitSection { margin-block-start: clamp(2.5rem, 6vw, 5rem); }
+.toolkitTitle {
+  margin-block-end: 1rem;
+  font: clamp(1.75rem, 3.5vw, 3rem)/1.1 var(--type-editorial);
+}
+
+.toolkit { display: grid; gap: clamp(1.25rem, 4vw, 3rem); }
+
+.toolkitGroup {
+  min-inline-size: 0;
+  padding: clamp(1.125rem, 3vw, 2rem);
+  border-block-start: 2px solid var(--accent);
+  background: var(--surface);
+}
+
+.toolkitGroup h4 { margin-block-end: 1rem; font: clamp(1.4rem, 3vw, 2.25rem)/1.1 var(--type-editorial); }
+.toolkitGroup dl > div { padding-block: 0.875rem; border-block-start: 1px solid var(--engineering-rule); }
+.toolkitGroup dl > div:last-child { padding-block-end: 0; }
+
+.toolkit dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-end: 0.375rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.toolkit ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; color: var(--muted); }
+
+@media (min-width: 42rem) and (max-width: 56.249rem), (min-width: 74rem) {
+  .profileStatement { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+@media (min-width: 42rem) {
+  .toolkit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 56.25rem) {
+  .principles { max-inline-size: 78%; margin-inline-end: 0; }
+  .aboutProfile { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+}

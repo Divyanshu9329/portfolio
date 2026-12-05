@@ -1,0 +1,253 @@
+﻿.journey {
+  --journey-rule: light-dark(color-mix(in srgb, var(--accent) 25%, var(--border)), var(--border));
+  scroll-margin-block-start: 0.5rem;
+  padding-block-end: clamp(4rem, 9vw, 8rem);
+}
+
+.intro {
+  border-block: 1px solid var(--journey-rule);
+  padding-block: 1rem clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.kicker, .chapterNumber, .meta, .references time {
+  font: 0.8125rem/1.55 var(--type-metadata);
+}
+
+.kicker, .chapterNumber {
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.intro h2 {
+  margin-block: 0.75rem;
+  font-size: clamp(2rem, 7.8vw, 7.75rem);
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.intro h2 span { color: var(--accent); }
+
+.statement, .closing {
+  color: var(--accent);
+  font: italic clamp(1.4rem, 3vw, 2.65rem)/1.2 var(--type-editorial);
+}
+
+.timeline {
+  padding-inline-start: 0.9rem;
+  border-inline-start: 1px solid var(--journey-rule);
+}
+
+.chapter {
+  position: relative;
+  display: grid;
+  gap: 0.85rem;
+  padding-block: clamp(1.75rem, 3vw, 2.75rem);
+  border-block-end: 1px solid var(--journey-rule);
+}
+
+.chapterDate {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+
+.chapterDate::before, .chapterDate::after {
+  position: absolute;
+  inset-block-start: 0.4rem;
+  inset-inline-start: -1.12rem;
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+
+.chapterDate::after { display: none; }
+
+.year, .rank, .count {
+  font-weight: 850;
+  letter-spacing: -0.075em;
+  line-height: 0.9;
+}
+
+.year { font-size: clamp(3rem, 9vw, 7rem); }
+
+.chapterContent, .interlude > div { min-inline-size: 0; }
+
+.chapter h3, .interlude h3 {
+  font-size: clamp(1.65rem, 3.4vw, 3rem);
+  text-wrap: balance;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+  margin-block: 0.3rem 0.85rem;
+}
+
+.copy {
+  display: grid;
+  gap: 0.65rem;
+  max-inline-size: 70ch;
+  line-height: 1.55;
+}
+
+.lead { font-weight: 700; }
+.meta, .references time { color: var(--muted); }
+
+.coursework {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.2rem;
+  padding-inline-start: 1rem;
+  list-style: disc;
+}
+
+.recognition {
+  display: grid;
+  gap: 1rem;
+}
+
+.recognition > li {
+  border-block-start: 1px solid var(--journey-rule);
+  padding-block-start: 0.75rem;
+}
+
+.rank, .count {
+  display: block;
+  color: var(--accent);
+  font-size: clamp(2.65rem, 6.5vw, 5.5rem);
+}
+
+.recognition h4 { margin-block: 0.45rem 0.25rem; font-weight: 750; }
+
+.references {
+  display: grid;
+  gap: 0.35rem;
+  padding-block-start: 0.35rem;
+}
+
+.references a {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.references time { display: block; }
+
+.details {
+  border-block: 1px solid var(--journey-rule);
+  margin-block-start: 0.35rem;
+}
+
+.details summary {
+  min-block-size: 2.75rem;
+  padding-block: 0.6rem;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.details ul {
+  list-style: disc;
+  padding: 0 0 0.85rem 1.2rem;
+}
+
+.details li + li { margin-block-start: 0.25rem; }
+
+.interlude {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: clamp(1.5rem, 4vw, 3rem);
+  border-block: 1px solid var(--journey-rule);
+  background: var(--surface);
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+@media (min-width: 40rem) {
+  .recognition { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .interlude { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: center; }
+}
+
+@media (min-width: 56.25rem) {
+  .timeline { padding-inline-start: 0; border-inline-start: 0; }
+  .chapter {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    column-gap: 0;
+    padding-block: 0;
+  }
+
+  .chapterDate, .chapterContent { padding-block: clamp(1.75rem, 3vw, 2.75rem); }
+  .year { font-size: clamp(3rem, 6.5vw, 6rem); }
+
+  .chapterDate::before, .chapterDate::after {
+    inset-block-start: calc(clamp(1.75rem, 3vw, 2.75rem) + 0.45rem);
+    inset-inline: auto -0.215rem;
+  }
+
+  .chapterContent {
+    border-inline-start: 1px solid var(--journey-rule);
+    padding-inline-start: clamp(1.5rem, 4.5vw, 4.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapter[data-revealed] { animation: none; }
+
+  .chapter[data-revealed]::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(-0.9rem - 1px);
+    inline-size: 2px;
+    background: var(--accent);
+    transform-origin: top;
+    animation: journey-trace 650ms ease-out both;
+    pointer-events: none;
+    content: "";
+  }
+
+  .chapter[data-revealed] .chapterDate::after {
+    display: block;
+    border: 1px solid var(--accent);
+    background: transparent;
+    animation: journey-marker 550ms ease-out both;
+  }
+
+  .chapter[data-revealed]:not(:focus-within) .year {
+    animation: journey-year 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .chapter[data-revealed]:not(:focus-within) .chapterContent {
+    animation: journey-copy 480ms 105ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @media (min-width: 56.25rem) {
+    .chapter[data-revealed]::before { inset-inline-start: 25%; }
+  }
+}
+
+@keyframes journey-trace {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes journey-marker {
+  from { opacity: 0.85; transform: scale(1); }
+  to { opacity: 0; transform: scale(3); }
+}
+
+@keyframes journey-year {
+  from { opacity: 0.35; transform: translateX(-0.55rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes journey-copy {
+  from { opacity: 0.45; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: translateY(0); }
+}

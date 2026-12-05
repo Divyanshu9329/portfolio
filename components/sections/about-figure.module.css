@@ -1,0 +1,73 @@
+.figure { display: grid; justify-items: center; gap: 0.5rem; }
+
+.stage {
+  position: relative;
+  block-size: clamp(21rem, 33vw, 29rem);
+  aspect-ratio: 0.49;
+}
+
+.stage img {
+  object-fit: contain;
+  object-position: center bottom;
+  opacity: 0;
+  transform-origin: center 92%;
+}
+
+.stage .standing { opacity: 1; }
+.stage :is(.raising, .waving) { translate: -0.45rem 0; }
+
+.replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.875rem;
+  padding-inline: 1.125rem;
+  color: #253629;
+  background: #f5f3ed;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.replay:hover { background: #d9eacb; }
+.replay:active { background: #c8dfb6; }
+.replay:focus-visible { outline-color: #d9eacb; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(:global([data-revealed]) .stage, .stage[data-replay]) img {
+    animation-duration: 1.85s;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+  }
+
+  :is(:global([data-revealed]) .stage, .stage[data-replay]) .standing { animation-name: stand; }
+  :is(:global([data-revealed]) .stage, .stage[data-replay]) .raising { animation-name: raise-hand; }
+  :is(:global([data-revealed]) .stage, .stage[data-replay]) .waving { animation-name: wave; }
+  .replay { transition: background-color 180ms ease-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-replay] .standing { opacity: 0; }
+  .stage[data-replay] .waving { opacity: 1; }
+}
+
+@keyframes stand {
+  0%, 8%, 100% { opacity: 1; }
+  23%, 86% { opacity: 0; }
+}
+
+@keyframes raise-hand {
+  0%, 8%, 35%, 70%, 100% { opacity: 0; }
+  23%, 86% { opacity: 1; }
+}
+
+@keyframes wave {
+  0%, 23%, 86%, 100% { opacity: 0; }
+  35%, 70% { opacity: 1; }
+  23%, 86% { transform: rotate(0); }
+  40% { transform: rotate(-2.5deg); }
+  55% { transform: rotate(1.5deg); }
+  70% { transform: rotate(-1deg); }
+}
